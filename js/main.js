@@ -172,7 +172,7 @@ function circularCarousel(root, items, opts = {}) {
   const measure = () => {
     const r = root.getBoundingClientRect();
     if (!r.width) return;
-    st.fit = Math.min(1, (r.width * .94) / (2 * R + W), (r.height * .92) / (H * 1.25));
+    st.fit = Math.min(1, (r.width * .96) / (1.3 * R + W), (r.height * .92) / (H * 1.25));
     st.drop = r.height / st.fit * .55 + H;
     stage.style.perspective = O.perspective + 'px';
     stage.style.transform = `scale(${st.fit})`;
@@ -350,9 +350,8 @@ function circularCarousel(root, items, opts = {}) {
   render(performance.now());
 }
 
-const carlos = document.getElementById('ccCarlos');
-if (carlos) {
-  circularCarousel(carlos, [
+const galleries = {
+  ccCarlos: [
     { src: 'img/carlos/c1.jpg', alt: 'Logo dorado de Carlos Barberán' },
     { src: 'img/carlos/c2.jpg', alt: 'Cartel de MDT Radio, Remember 90s y 2000' },
     { src: 'img/carlos/c3.jpg', alt: 'Carlos mezclando en la controladora' },
@@ -361,5 +360,19 @@ if (carlos) {
     { src: 'img/carlos/c6.jpg', alt: 'Logo de 90 Music Dance' },
     { src: 'img/carlos/c7.jpg', alt: 'Retrato de Carlos con gafas de sol' },
     { src: 'img/carlos/c8.jpg', alt: 'Carlos pinchando frente a una multitud' }
-  ]);
-}
+  ],
+  ccRad: [
+    { src: 'img/rad/r1.jpg', alt: 'DJ Rad pinchando en un local con luces azules' },
+    { src: 'img/rad/r2.jpg', alt: 'DJ Rad en la cabina de la Falla Bonavista i Voltants' },
+    { src: 'img/rad/r3.jpg', alt: 'DJ Rad mezclando con auriculares' },
+    { src: 'img/rad/r4.jpg', alt: 'DJ Rad en su estudio' },
+    { src: 'img/rad/r5.jpg', alt: 'Manos de DJ Rad en la controladora' },
+    { src: 'img/rad/r6.jpg', alt: 'DJ Rad pinchando al aire libre' },
+    { src: 'img/rad/r7.jpg', alt: 'Logo de DJ Rad' }
+  ]
+};
+
+Object.entries(galleries).forEach(([id, items]) => {
+  const root = document.getElementById(id);
+  if (root) circularCarousel(root, items);
+});

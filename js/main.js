@@ -369,6 +369,13 @@ const galleries = {
     { src: 'img/rad/r5.jpg', alt: 'Manos de DJ Rad en la controladora' },
     { src: 'img/rad/r6.jpg', alt: 'DJ Rad pinchando al aire libre' },
     { src: 'img/rad/r7.jpg', alt: 'Logo de DJ Rad' }
+  ],
+  // Con solo 2 fotos se repiten para que el carrusel forme un círculo completo
+  ccToni: [
+    { src: 'img/toni/t1.jpg', alt: 'Toni Quintana con auriculares' },
+    { src: 'img/toni/t2.jpg', alt: 'Logo de Toni Quintana' },
+    { src: 'img/toni/t1.jpg', alt: 'Toni Quintana con auriculares' },
+    { src: 'img/toni/t2.jpg', alt: 'Logo de Toni Quintana' }
   ]
 };
 
